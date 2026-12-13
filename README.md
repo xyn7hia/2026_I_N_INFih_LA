@@ -54,3 +54,19 @@ o Continuous Integration, Continuous Delivery i Continuous Deployment.
   ```
   # miejsce na twoje notatki
   ```
+
+## Opis projektu i wdrożenia CI/CD
+
+Aplikacja webowa napisana w języku Python (Flask) przygotowana w ramach laboratorium z przedmiotu *Narzędzia do automatyzacji budowy oprogramowania* (Weronika Zdanowicz).
+
+### Uruchomienie i automatyzacja (`Makefile`)
+* `make deps` – instalacja zależności projektu
+* `make lint` – sprawdzenie jakości kodu (flake8 / pylint)
+* `make test` – uruchomienie testów jednostkowych (`pytest`)
+* `make run` – lokalne uruchomienie aplikacji
+* `make docker_build` / `make docker_run` / `make docker_push` – budowa, uruchomienie oraz publikacja obrazu w repozytorium Docker Hub (`weronika86836/hello-world-printer`)
+
+### Potok CI/CD (CircleCI + Azure)
+Każdy push na gałąź `master` uruchamia w CircleCI workflow `build-deploy`:
+1. **`build-and-test`** – instaluje zależności, uruchamia testy oraz linter, a następnie buduje obraz Docker i publikuje go na Docker Hubie z tagiem rewizji `SHA` oraz `latest`.
+2. **`deploy`** – uwierzytelnia się bezhasłowo w chmurze Microsoft Azure (OIDC + Managed Identity), wdraża nową rewizję aplikacji w usłudze **Azure Container Apps** (`hello-world-printer`) i wykonuje test dymny (*Smoke test*).
