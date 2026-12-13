@@ -37,9 +37,6 @@ jobs:
       IMAGE: docker.io/weronika86836/hello-world-printer
     steps:
       - run:
-          name: Debug OIDC
-          command: echo "$CIRCLE_OIDC_TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null; echo
-      - run:
           name: Login do Azure (OIDC, managed identity)
           command: |
             az login --service-principal \
